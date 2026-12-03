@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЦВЕТОК — Доставка цветов 24/7 | Интерактивный дизайн-прототип</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+@font-face {
+  font-family: Manrope;
+  src: url("../assets/fonts/manrope-200-700-cyrillic.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("../assets/fonts/manrope-200-700-latin.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+    :root {
+      --bg: #ffffff;
+      --surface: #f4f5f4;
+      --surface-hover: #eaedea;
+      --border: #e4e6e4;
+      --text: #181a18;
+      --muted: #686d68;
+      /* Дизайн-система 1 (по умолчанию): Свежий ботанический — не спорит с цветами букетов */
+      --accent: #1f513f;
+      --accent-hover: #173f31;
+      --accent-soft: #eef5f2;
+      --promo-badge: #c85a3a;
+      --green: #1f7a4c;
+      --green-soft: #edf7f1;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 2px 8px rgba(16, 24, 40, 0.05);
+      --shadow-lg: 0 20px 50px rgba(16, 24, 40, 0.14);
+    }
+
+    /* Дизайн-система 2: Чистый сканди-графит (нулевая конкуренция с цветом букетов) */
+    body.theme-graphite {
+      --surface: #f5f5f6;
+      --surface-hover: #ebebee;
+      --border: #e5e5e7;
+      --text: #1c1c1e;
+      --muted: #71717a;
+      --accent: #222326;
+      --accent-hover: #09090b;
+      --accent-soft: #f2f2f4;
+      --promo-badge: #b45338;
+      --green: #15803d;
+      --green-soft: #ecfdf3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Utility Bar */
+    .utility-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .utility-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 38px;
+      gap: 16px;
+    }
+    .utility-left, .utility-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .city-select {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px 10px 3px 8px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .city-select select {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green);
+      font-weight: 600;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+    }
+    .phone-link {
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Main Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 20px;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    nav a:hover { color: var(--accent); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--text);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .cart-btn:hover { background: var(--accent); }
+    .cart-count {
+      background: var(--accent);
+      color: #fff;
+      border-radius: var(--radius-pill);
+      padding: 1px 7px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Hero */
+    .hero-wrap {
+      padding: 24px 0 18px;
+    }
+    .hero {
+      background: var(--surface);
+      border-radius: 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      overflow: hidden;
+      min-height: 410px;
+    }
+    .hero-content {
+      padding: 44px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      width: fit-content;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero h1 {
+      font-size: 46px;
+      line-height: 1.06;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 26px;
+      max-width: 480px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 14px 28px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 13px 24px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.15s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .hero-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-media {
+      position: relative;
+      background: #e9eaee;
+      overflow: hidden;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+    .hero-photo-tag {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Quick Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 12px 0 24px;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .pill {
+      white-space: nowrap;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+    .pill:hover { border-color: var(--text); }
+    .pill.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+    .pill.live-pill.active {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin: 12px 0 20px;
+      gap: 16px;
+    }
+    .section-head h2 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Catalog Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-bottom: 48px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+    }
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--surface);
+      cursor: pointer;
+      margin-bottom: 12px;
+      border: 2px solid transparent;
+      transition: transform 0.2s;
+    }
+    .card.is-promo .card-img-wrap {
+      border-color: transparent;
+    }
+    .card-img-wrap:hover img {
+      transform: scale(1.03);
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+      display: block;
+    }
+    .badge-top-left {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .badge-promo { background: var(--promo-badge); }
+    .badge-live { background: var(--green); }
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.96);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 17px;
+      box-shadow: var(--shadow-sm);
+      z-index: 2;
+    }
+    .fav-btn.active { color: var(--accent); }
+    .badge-bottom-left {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(4px);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      cursor: pointer;
+      min-height: 22px;
+    }
+    .card-title:hover { color: var(--accent); }
+    .card-meta {
+      font-size: 12.5px;
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 10px;
+      min-height: 18px;
+    }
+    .card-meta.muted { color: var(--muted); font-weight: 500; }
+    .variants {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      min-height: 32px;
+      align-items: center;
+    }
+    .var-pill {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .var-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .var-fixed {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+    }
+    .card-cta {
+      margin-top: auto;
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s;
+    }
+    .card-cta:hover { background: var(--accent-hover); }
+    .old-price {
+      text-decoration: line-through;
+      opacity: 0.72;
+      font-weight: 600;
+      font-size: 13px;
+      margin-right: 6px;
+    }
+
+    /* 4 Steps Strip */
+    .steps-section {
+      margin: 12px 0 56px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .step-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 22px;
+      position: relative;
+    }
+    .step-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: rgba(230, 57, 86, 0.22);
+      margin-bottom: 8px;
+    }
+    .step-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .step-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Delivery & Salons Strip */
+    .salons-box {
+      background: #18181b;
+      color: #fff;
+      border-radius: 24px;
+      padding: 36px 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+    .salons-box h2 { font-size: 26px; font-weight: 800; margin-bottom: 10px; }
+    .salons-box p { color: #a1a1aa; font-size: 14px; margin-bottom: 18px; }
+    .salon-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .salon-item {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tariff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .tariff-item {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .tariff-item b { color: #fda4af; }
+
+    /* Modal (PDP & Cart) */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 24, 40, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .pdp-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      margin-bottom: 26px;
+    }
+    .pdp-gallery {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .pdp-thumbs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pdp-thumb {
+      width: 78px;
+      height: 98px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      padding: 0;
+      background: var(--surface);
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+    .pdp-thumb.active { border-color: var(--accent); }
+    .pdp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pdp-thumb-cap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(24, 26, 24, 0.72);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 4px;
+      text-align: center;
+    }
+    .pdp-img {
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      background: var(--surface);
+    }
+    .pdp-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pdp-price {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 10px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .bonus-pill {
+      font-size: 12.5px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+    }
+    .comp-box {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      font-size: 13.5px;
+    }
+    .upsell-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .upsell-card {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .upsell-emoji { font-size: 28px; }
+    .upsell-name { font-size: 12.5px; font-weight: 700; }
+    .upsell-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Checkout Drawer */
+    .drawer {
+      max-width: 520px;
+    }
+    .soft-lock {
+      background: var(--green-soft);
+      color: var(--green);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 12px 0 16px;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--accent); }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-item img {
+      width: 52px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .total-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      margin: 16px 0;
+      padding-top: 12px;
+      border-top: 1.5px solid var(--border);
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-content { padding: 28px 24px; }
+      .hero h1 { font-size: 32px; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .salons-box { grid-template-columns: 1fr; padding: 24px; }
+      .pdp-grid { grid-template-columns: 1fr; }
+      .upsell-row { grid-template-columns: repeat(2, 1fr); }
+      nav { display: none; }
+    }
+  
+    .demo-header { display:flex; justify-content:center; flex-wrap:wrap; column-gap:16px;
+      padding:8px 14px; background:#29222a; color:#fff; font-size:12px; text-align:center; }
+    .demo-header a { color:#ffe7ee; font-weight:700; text-underline-offset:.22em; }
+
+  </style>
+</head>
+<body>
+  <div class="demo-header"><a href="../#home">← К презентации</a><span>Демонстрация. Цены и тарифы приведены как примеры.</span></div>
+
+  <!-- Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <div class="city-select">
+          <span>📍</span>
+          <select id="citySwitcher" onchange="changeCity(this.value)">
+            <option value="orsk">Орск</option>
+            <option value="novotroitsk">Новотроицк</option>
+            <option value="sterlitamak">Стерлитамак</option>
+            <option value="ishimbay">Ишимбай</option>
+          </select>
+        </div>
+        <span class="live-badge"><span class="live-dot"></span> Работаем 24/7</span>
+      </div>
+      <div class="utility-right">
+        <div class="city-select" title="Сравнить дизайн-системы">
+          <span>🎨</span>
+          <select id="themeSwitcher" onchange="document.body.className = this.value">
+            <option value="">Стиль 1: Ботанический зелёный</option>
+            <option value="theme-graphite">Стиль 2: Чистый графит</option>
+          </select>
+        </div>
+        <a href="#salons" style="color:var(--muted);text-decoration:none;font-weight:600;">Адреса салонов</a>
+        <span id="headerPhone" class="phone-link">Телефон салона</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="#"><span class="logo-dot"></span> ЦВЕТОК</a>
+      <nav>
+        <a href="#catalog" onclick="setFilter('all')">Каталог</a>
+        <a href="#catalog" onclick="setFilter('live')"><span class="live-dot"></span> В наличии сейчас</a>
+        <a href="#catalog" onclick="setFilter('budget')">До 3 500 ₽</a>
+        <a href="#steps">Как доставляем</a>
+        <a href="#salons">Доставка 24/7</a>
+      </nav>
+      <div class="header-actions">
+        <button class="cart-btn" onclick="openCart()">
+          <span>🛍 Корзина</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero-wrap">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-eyebrow"><span class="live-dot"></span> <span id="heroCityBadge">Доставка по Орску от 60 минут • 24/7</span></div>
+          <h1>Свежие букеты<br /><span>от 1 490 ₽</span></h1>
+          <p class="hero-sub">Реальные букеты в наличии на витрине прямо сейчас и сборка под ваш бюджет. Присылаем фото готового букета в WhatsApp или Telegram до отправки курьера.</p>
+          <div class="hero-ctas">
+            <a class="btn-primary" href="#catalog" onclick="setFilter('all')">Выбрать букет</a>
+            <a class="btn-outline" href="#catalog" onclick="setFilter('live')">⚡ В наличии сейчас</a>
+          </div>
+          <div class="hero-trust">
+            <span>🕒 Круглосуточно 24/7</span>
+            <span>📸 Фото до отправки</span>
+            <span>🎁 Кешбэк 5% бонусами</span>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="images/bouquet_hero_101.webp" alt="101 роза от сети салонов ЦВЕТОК" />
+          <div class="hero-photo-tag">🔥 Хит сети: 101 роза — 9 999 ₽</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Filter Pills -->
+    <section id="catalog">
+      <div class="filter-bar" id="filterBar">
+        <button class="pill active" data-filter="all" onclick="setFilter('all')">Все букеты</button>
+        <button class="pill live-pill" data-filter="live" onclick="setFilter('live')"><span class="live-dot"></span> В наличии сейчас</button>
+        <button class="pill" data-filter="budget" onclick="setFilter('budget')">🔥 До 3 500 ₽</button>
+        <button class="pill" data-filter="mixed" onclick="setFilter('mixed')">Сборные букеты</button>
+        <button class="pill" data-filter="basket" onclick="setFilter('basket')">Корзины и 101 роза</button>
+        <button class="pill" data-filter="box" onclick="setFilter('box')">В коробке / пакете</button>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2 id="catalogTitle">Каталог букетов в Орске</h2>
+          <p id="catalogSub">Реальные работы флористов сети «ЦВЕТОК» — выбирайте размер прямо на карточке</p>
+        </div>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <!-- 4 Steps -->
+    <section class="steps-section" id="steps">
+      <div class="section-head">
+        <div>
+          <h2>Просто и прозрачно — как мы доставляем</h2>
+          <p>Без сюрпризов: вы видите реальный букет до того, как курьер выедет на адрес</p>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Выбираете букет</h3>
+          <p>Готовый с витрины в наличии за 60 минут или свежую сборку нужного размера S / M / L.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Оформляете за 1 минуту</h3>
+          <p>Без регистрации. Можно указать только телефон получателя — мы сами бережно уточним адрес.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Согласуем фото</h3>
+          <p>Флорист отправит фото вашего готового букета в WhatsApp или Telegram перед отправкой.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h3>Доставляем 24/7</h3>
+          <p>Курьер привезёт букет точно ко времени (включая ночную доставку) и пришлёт статус «Доставлено».</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Salons & Delivery -->
+    <section class="salons-box" id="salons">
+      <div>
+        <h2 id="salonsHeading">Салоны и доставка 24/7 — Орск</h2>
+        <p>Единая сеть салонов «ЦВЕТОК» работает круглосуточно. Бесплатный самовывоз из любого салона или быстрая доставка курьером.</p>
+        <div class="salon-list" id="salonList"></div>
+      </div>
+      <div>
+        <h3 style="font-size:18px;font-weight:800;margin-bottom:12px;">Тарифы доставки по районам</h3>
+        <div class="tariff-grid" id="tariffList"></div>
+        <p style="margin-top:14px;font-size:12.5px;color:#a1a1aa;">* В ночное время с 22:00 до 08:00 действует двойной тариф — сайт рассчитывает его автоматически на оформлении.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- PDP Modal -->
+  <div class="overlay" id="pdpOverlay" onclick="if(event.target===this) closeModal('pdpOverlay')">
+    <div class="modal" id="pdpContent"></div>
+  </div>
+
+  <!-- Checkout Drawer Modal -->
+  <div class="overlay" id="cartOverlay" onclick="if(event.target===this) closeModal('cartOverlay')">
+    <div class="modal drawer" id="cartContent"></div>
+  </div>
+
+  <script>
+    const CITIES = {
+      orsk: {
+        name: 'Орск',
+        inName: 'Орске',
+        byName: 'Орску',
+        phone: 'Телефон салона',
+        salons: [
+          { addr: 'пр. Ленина, 22 (Новый город)', hours: '24/7' },
+          { addr: 'ул. Пацаева, 21/3', hours: '24/7' }
+        ],
+        tariffs: [
+          { zone: 'Новый город', price: 300 },
+          { zone: '240-й квартал', price: 350 },
+          { zone: 'Старый город', price: 400 },
+          { zone: 'Никель', price: 450 },
+          { zone: 'ОЗТП / Вокзал', price: 500 },
+          { zone: 'Гудрон / Казачий', price: 550 }
+        ]
+      },
+      novotroitsk: {
+        name: 'Новотроицк',
+        inName: 'Новотроицке',
+        byName: 'Новотроицку',
+        phone: 'Телефон салона',
+        salons: [
+          { addr: 'ул. Советская, 74Б', hours: '24/7' }
+        ],
+        tariffs: [
+          { zone: 'Центр города', price: 300 },
+          { zone: 'Западный район', price: 350 },
+          { zone: 'Пригород', price: 550 }
+        ]
+      },
+      sterlitamak: {
+        name: 'Стерлитамак',
+        inName: 'Стерлитамаке',
+        byName: 'Стерлитамаку',
+        phone: 'Телефон салона',
+        salons: [
+          { addr: 'пр. Октября, 38', hours: '24/7' }
+        ],
+        tariffs: [
+          { zone: 'Центр / пр. Октября', price: 300 },
+          { zone: 'Западный / Южный', price: 350 },
+          { zone: 'ВТС / Первомайский', price: 450 }
+        ]
+      },
+      ishimbay: {
+        name: 'Ишимбай',
+        inName: 'Ишимбае',
+        byName: 'Ишимбаю',
+        phone: 'Телефон салона',
+        salons: [
+          { addr: 'пр. Ленина, 44В', hours: '24/7' }
+        ],
+        tariffs: [
+          { zone: 'Центр города', price: 250 },
+          { zone: 'Отдалённые районы', price: 350 },
+          { zone: 'Пригород', price: 500 }
+        ]
+      }
+    };
+
+    const PRODUCTS = [
+      {
+        id: 'pastel-mix',
+        title: 'Нежный микс с георгином и сантини',
+        image: 'images/bouquet_pastel_mix.webp',
+        gallery: [
+          { src: 'images/bouquet_pastel_mix.webp', label: 'В руках' },
+          { src: 'images/bouquet_pastel_angle2.webp', label: 'Крупно' },
+          { src: 'images/bouquet_pastel_angle3.webp', label: 'В вазе' },
+          { src: 'images/bouquet_pastel_angle4.webp', label: 'Доставка' }
+        ],
+        photoBadge: 'На фото размер M',
+        category: 'mixed',
+        isLive: true,
+        promo: '-10%',
+        variants: [
+          { label: 'S', price: 2490, oldPrice: 2790, comp: 'Кустовая роза — 3 шт · Хризантема сантини — 3 шт · Эвкалипт — 2 шт' },
+          { label: 'M', price: 3290, oldPrice: 3650, comp: 'Георгин/хризантема — 3 шт · Кустовая роза — 5 шт · Сантини — 4 шт · Эвкалипт — 3 шт' },
+          { label: 'L', price: 4490, oldPrice: 4990, comp: 'Георгин/хризантема — 5 шт · Кустовая роза — 7 шт · Сантини — 5 шт · Эвкалипт — 4 шт' }
+        ],
+        selectedIdx: 1
+      },
+      {
+        id: 'peach-box',
+        title: 'Персиковые розы и гортензия в сумке',
+        image: 'images/bouquet_box_peach.webp',
+        photoBadge: 'На фото размер M',
+        category: 'box',
+        isLive: true,
+        promo: null,
+        variants: [
+          { label: 'S', price: 2290, comp: 'Роза персиковая — 5 шт · Гортензия — 1 шт · Фирменная сумка-переноска' },
+          { label: 'M', price: 2990, comp: 'Роза персиковая — 9 шт · Гортензия — 1 шт · Фирменная сумка-переноска' },
+          { label: 'L', price: 3990, comp: 'Роза персиковая — 15 шт · Гортензия — 2 шт · Фирменная сумка-переноска' }
+        ],
+        selectedIdx: 1
+      },
+      {
+        id: 'burgundy-mix',
+        title: 'Яркий авторский микс с коралловой розой',
+        image: 'images/bouquet_burgundy_mix.webp',
+        photoBadge: 'На фото размер M',
+        category: 'mixed',
+        isLive: false,
+        promo: null,
+        variants: [
+          { label: 'S', price: 2890, comp: 'Пионовидная роза — 3 шт · Хризантема бордо — 3 шт · Эвкалипт — 2 шт' },
+          { label: 'M', price: 3890, comp: 'Пионовидная роза — 5 шт · Хризантема бордо — 5 шт · Георгин — 3 шт · Эвкалипт — 3 шт' },
+          { label: 'L', price: 5290, comp: 'Пионовидная роза — 7 шт · Хризантема бордо — 7 шт · Георгин — 5 шт · Эвкалипт — 4 шт' }
+        ],
+        selectedIdx: 1
+      },
+      {
+        id: 'lace-hydrangea',
+        title: 'Трендовый букет с гортензией и кружевом',
+        image: 'images/bouquet_lace_hydrangea.webp',
+        photoBadge: 'На фото 1 шт · Витрина',
+        category: 'mixed',
+        isLive: true,
+        promo: null,
+        variants: [
+          { label: 'Витрина (1 шт)', price: 4890, comp: 'Гортензия лавандовая — 1 шт · Протея — 1 шт · Розы и георгины · Упаковка с кружевом' }
+        ],
+        selectedIdx: 0
+      },
+      {
+        id: 'basket-101',
+        title: 'Корзина 101 кенийская роза (Акция)',
+        image: 'images/bouquet_basket_101.webp',
+        photoBadge: 'На фото 101 роза',
+        category: 'basket',
+        isLive: true,
+        promo: 'Хит',
+        variants: [
+          { label: '51 шт', price: 5490, comp: '51 свежая кенийская роза в плетёной корзине с лентами' },
+          { label: '101 шт', price: 9999, oldPrice: 11500, comp: '101 свежая кенийская роза в плетёной корзине с атласными лентами' }
+        ],
+        selectedIdx: 1
+      },
+      {
+        id: 'hero-101',
+        title: 'Премиум-корзина 101 алая роза',
+        image: 'images/bouquet_hero_101.webp',
+        photoBadge: 'На фото 101 роза',
+        category: 'basket',
+        isLive: false,
+        promo: null,
+        variants: [
+          { label: '51 шт', price: 5990, comp: '51 отборная роза в корзине' },
+          { label: '101 шт', price: 9999, comp: '101 отборная алая роза в корзине с атласными лентами' }
+        ],
+        selectedIdx: 1
+      }
+    ];
+
+    const UPSELLS = [
+      { id: 'card', name: 'Мини-открытка', price: 100, emoji: '💌' },
+      { id: 'choc', name: 'Шоколад', price: 350, emoji: '🍫' },
+      { id: 'candle', name: 'Аромасвеча', price: 590, emoji: '🕯️' },
+      { id: 'balloons', name: '5 гелиевых шаров', price: 750, emoji: '🎈' },
+      { id: 'vase', name: 'Стеклянная ваза', price: 990, emoji: '🏺' }
+    ];
+
+    let currentCity = 'orsk';
+    let currentFilter = 'all';
+    let cart = [];
+    let favs = new Set();
+    let deliveryMode = 'delivery';
+    let isNight = false;
+    let askRecipient = false;
+    let selectedZoneIdx = 0;
+
+    function fmt(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽'; }
+
+    function changeCity(cityKey) {
+      currentCity = cityKey;
+      selectedZoneIdx = 0;
+      const c = CITIES[cityKey];
+      document.getElementById('headerPhone').textContent = c.phone;
+      document.getElementById('heroCityBadge').textContent = `Доставка по ${c.byName} от 60 минут • 24/7`;
+      document.getElementById('catalogTitle').textContent = `Каталог букетов в ${c.inName}`;
+      document.getElementById('salonsHeading').textContent = `Салоны и доставка 24/7 — ${c.name}`;
+      document.getElementById('salonList').innerHTML = c.salons.map(s =>
+        `<div class="salon-item"><span>📍 ${s.addr}</span><b style="color:#4ade80;">${s.hours}</b></div>`
+      ).join('');
+      document.getElementById('tariffList').innerHTML = c.tariffs.map(t =>
+        `<div class="tariff-item"><span>${t.zone}</span><b>${fmt(t.price)}</b></div>`
+      ).join('');
+      renderGrid();
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      document.querySelectorAll('#filterBar .pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === f);
+      });
+      renderGrid();
+    }
+
+    function selectVariant(prodId, idx) {
+      const p = PRODUCTS.find(x => x.id === prodId);
+      if (p) { p.selectedIdx = idx; renderGrid(); }
+    }
+
+    function toggleFav(prodId, e) {
+      e.stopPropagation();
+      if (favs.has(prodId)) favs.delete(prodId); else favs.add(prodId);
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const c = CITIES[currentCity];
+      const filtered = PRODUCTS.filter(p => {
+        const v = p.variants[p.selectedIdx];
+        if (currentFilter === 'live') return p.isLive;
+        if (currentFilter === 'budget') return v.price <= 3500;
+        if (currentFilter === 'mixed') return p.category === 'mixed';
+        if (currentFilter === 'basket') return p.category === 'basket';
+        if (currentFilter === 'box') return p.category === 'box';
+        return true;
+      });
+
+      document.getElementById('productGrid').innerHTML = filtered.map(p => {
+        const v = p.variants[p.selectedIdx];
+        const isFav = favs.has(p.id);
+        return `
+          <article class="card ${p.promo === '-10%' ? 'is-promo' : ''}">
+            <div class="card-img-wrap" onclick="openPDP('${p.id}')">
+              <img src="${p.image}" alt="${p.title}" loading="lazy" />
+              ${p.promo ? `<span class="badge-top-left badge-promo">${p.promo}</span>` : (p.isLive ? `<span class="badge-top-left badge-live">⚡ Витрина</span>` : '')}
+              <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav('${p.id}', event)" title="В избранное">${isFav ? '♥' : '♡'}</button>
+              <span class="badge-bottom-left">${p.photoBadge}</span>
+            </div>
+            <div class="card-title" onclick="openPDP('${p.id}')">${p.title}</div>
+            <div class="card-meta ${p.isLive ? '' : 'muted'}">
+              ${p.isLive ? `● В наличии в ${c.inName} • 60 мин` : `Соберём свежий за 25 мин`}
+            </div>
+            <div class="variants">
+              ${p.variants.length > 1
+                ? p.variants.map((item, idx) => `<button class="var-pill ${idx === p.selectedIdx ? 'active' : ''}" onclick="selectVariant('${p.id}', ${idx})">${item.label}</button>`).join('')
+                : `<span class="var-fixed">${v.label}</span>`
+              }
+            </div>
+            <button class="card-cta" onclick="addToCart('${p.id}')">
+              <span>${v.oldPrice ? `<span class="old-price">${fmt(v.oldPrice)}</span>` : ''}${fmt(v.price)}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openPDP(prodId, photoIdx = 0) {
+      const p = PRODUCTS.find(x => x.id === prodId);
+      const v = p.variants[p.selectedIdx];
+      const c = CITIES[currentCity];
+      const bonus = Math.round(v.price * 0.05);
+      const gallery = p.gallery || [{ src: p.image, label: 'Фото 1' }];
+      const activePhoto = gallery[photoIdx] || gallery[0];
+
+      document.getElementById('pdpContent').innerHTML = `
+        <button class="modal-close" onclick="closeModal('pdpOverlay')">✕</button>
+        <div class="pdp-grid">
+          <div class="${gallery.length > 1 ? 'pdp-gallery' : ''}">
+            ${gallery.length > 1 ? `
+              <div class="pdp-thumbs">
+                ${gallery.map((g, idx) => `
+                  <button class="pdp-thumb ${idx === photoIdx ? 'active' : ''}" onclick="openPDP('${p.id}', ${idx})">
+                    <img src="${g.src}" alt="${g.label}" />
+                    <span class="pdp-thumb-cap">${g.label}</span>
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+            <div class="pdp-img">
+              <img src="${activePhoto.src}" alt="${p.title}" />
+              <span class="badge-bottom-left">${photoIdx === 0 ? p.photoBadge : activePhoto.label}</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:${p.isLive ? 'var(--green)' : 'var(--muted)'};margin-bottom:8px;">
+              ${p.isLive ? `● В наличии на витрине в ${c.inName} • Доставим за 60 мин` : `Соберём свежий в ${c.inName} за 25 мин`}
+            </div>
+            <h2 style="font-size:26px;font-weight:800;line-height:1.15;">${p.title}</h2>
+            <div class="pdp-price">
+              <span>${fmt(v.price)}</span>
+              <span class="bonus-pill">+${bonus} бонусов</span>
+            </div>
+            ${p.variants.length > 1 ? `
+              <div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">Выберите размер / количество:</div>
+              <div class="variants">
+                ${p.variants.map((item, idx) => `<button class="var-pill ${idx === p.selectedIdx ? 'active' : ''}" onclick="selectVariant('${p.id}', ${idx}); openPDP('${p.id}')">${item.label}</button>`).join('')}
+              </div>
+            ` : ''}
+            <div class="comp-box">
+              <div style="font-weight:800;margin-bottom:4px;">Состав букета:</div>
+              <div style="color:var(--muted);">${v.comp}</div>
+            </div>
+            <button class="btn-primary" style="width:100%;justify-content:center;margin-bottom:10px;" onclick="addToCart('${p.id}'); closeModal('pdpOverlay'); openCart();">
+              В корзину · ${fmt(v.price)}
+            </button>
+            <button type="button" class="btn-outline" style="width:100%;justify-content:center;margin-bottom:12px;" onclick="alert(\'В рабочем магазине здесь откроется чат с готовым текстом заказа.\')">
+              💬 Заказать в 1 клик (WhatsApp / Telegram)
+            </button>
+            <div style="font-size:13px;color:var(--muted);">
+              🚚 Доставка по ${c.byName} от ${fmt(c.tariffs[0].price)} • Самовывоз бесплатно (${c.salons[0].addr})
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:18px;font-weight:800;">Добавить к букету в 1 клик</h3>
+          <div class="upsell-row">
+            ${UPSELLS.map(u => `
+              <div class="upsell-card">
+                <div class="upsell-emoji">${u.emoji}</div>
+                <div class="upsell-name">${u.name}</div>
+                <button class="upsell-btn" onclick="addUpsell('${u.id}')">+ ${fmt(u.price)}</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('pdpOverlay').classList.add('open');
+    }
+
+    function addToCart(prodId) {
+      const p = PRODUCTS.find(x => x.id === prodId);
+      const v = p.variants[p.selectedIdx];
+      cart.push({ title: `${p.title} (${v.label})`, price: v.price, image: p.image, isLive: p.isLive });
+      updateCartBadge();
+    }
+
+    function addUpsell(uId) {
+      const u = UPSELLS.find(x => x.id === uId);
+      cart.push({ title: `${u.emoji} ${u.name}`, price: u.price, image: null, isLive: false });
+      updateCartBadge();
+    }
+
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      updateCartBadge();
+      openCart();
+    }
+
+    function updateCartBadge() {
+      document.getElementById('cartCount').textContent = cart.length;
+    }
+
+    function openCart() {
+      const c = CITIES[currentCity];
+      const itemsTotal = cart.reduce((s, x) => s + x.price, 0);
+      const hasLive = cart.some(x => x.isLive);
+      const baseDelivery = deliveryMode === 'delivery' ? c.tariffs[selectedZoneIdx].price : 0;
+      const deliveryPrice = isNight ? baseDelivery * 2 : baseDelivery;
+      const grandTotal = itemsTotal + deliveryPrice;
+
+      document.getElementById('cartContent').innerHTML = `
+        <button class="modal-close" onclick="closeModal('cartOverlay')">✕</button>
+        <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">Оформление заказа в 1 экран</h2>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">Город: <b>${c.name}</b> · Без регистрации</div>
+
+        ${cart.length === 0 ? `<p style="padding:24px 0;color:var(--muted);">Корзина пока пуста — выберите букет в каталоге.</p>` : `
+          ${hasLive ? `<div class="soft-lock">🔒 Букет с витрины зарезервирован за вами на 15:00 мин (Soft Lock)</div>` : ''}
+          <div style="margin-bottom:14px;">
+            ${cart.map((item, i) => `
+              <div class="cart-item">
+                ${item.image ? `<img src="${item.image}" />` : `<div style="width:52px;height:52px;border-radius:10px;background:var(--surface);display:grid;place-items:center;font-size:22px;">🎁</div>`}
+                <div style="flex:1;">
+                  <div style="font-size:13.5px;font-weight:700;">${item.title}</div>
+                  <div style="font-size:13px;color:var(--accent);font-weight:800;">${fmt(item.price)}</div>
+                </div>
+                <button style="border:none;background:none;color:var(--muted);cursor:pointer;font-size:16px;" onclick="removeCartItem(${i})">✕</button>
+              </div>
+            `).join('')}
+          </div>
+
+          <div style="display:flex;gap:8px;margin-bottom:14px;">
+            <button class="pill ${deliveryMode==='delivery'?'active':''}" style="flex:1;justify-content:center;" onclick="deliveryMode='delivery';openCart()">🚚 Доставка</button>
+            <button class="pill ${deliveryMode==='pickup'?'active':''}" style="flex:1;justify-content:center;" onclick="deliveryMode='pickup';openCart()">🏪 Самовывоз (0 ₽)</button>
+          </div>
+
+          <div class="form-group">
+            <label>Ваш телефон (для фото букета и бонусов)</label>
+            <input class="form-control" placeholder="+7 (___) ___-__-__" />
+          </div>
+
+          ${deliveryMode === 'delivery' ? `
+            <div class="form-group">
+              <label>Район доставки (${c.name})</label>
+              <select class="form-control" onchange="selectedZoneIdx=Number(this.value);openCart()">
+                ${c.tariffs.map((t, i) => `<option value="${i}" ${i===selectedZoneIdx?'selected':''}>${t.zone} — ${fmt(isNight ? t.price*2 : t.price)}</option>`).join('')}
+              </select>
+            </div>
+            <label class="check-row">
+              <input type="checkbox" ${askRecipient?'checked':''} onchange="askRecipient=this.checked;openCart()" />
+              <span>Узнать адрес у получателя (укажу только телефон)</span>
+            </label>
+            ${!askRecipient ? `<div class="form-group"><input class="form-control" placeholder="Улица, дом, квартира" /></div>` : `<div class="form-group"><input class="form-control" placeholder="Телефон получателя" /></div>`}
+            <label class="check-row">
+              <input type="checkbox" ${isNight?'checked':''} onchange="isNight=this.checked;openCart()" />
+              <span>Ночная доставка (22:00–08:00, двойной тариф)</span>
+            </label>
+          ` : `
+            <div class="comp-box" style="margin:10px 0;">
+              <b>Самовывоз 24/7:</b> ${c.salons.map(s => s.addr).join(' / ')}
+            </div>
+          `}
+
+          <div class="form-group">
+            <label>Текст для бесплатной открытки (по желанию)</label>
+            <input class="form-control" placeholder="С днём рождения! ..." />
+          </div>
+
+          <div class="total-bar">
+            <span>Итого:</span>
+            <span>${fmt(grandTotal)}</span>
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center;" onclick="alert('Демонстрация завершена. Данные никуда не отправлены. Оплата отключена.'); closeModal('cartOverlay');">
+            Оплатить через СБП / Картой · ${fmt(grandTotal)}
+          </button>
+        `}
+      `;
+      document.getElementById('cartOverlay').classList.add('open');
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    changeCity('orsk');
+  </script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Структура интернет-магазина сети салонов «ЦВЕТОК»: путь покупателя, примеры экранов и работа витрины.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fffdfa">
+<title>ЦВЕТОК — структура интернет-магазина</title>
+<link rel="icon" href="assets/cover.webp">
+<link rel="stylesheet" href="style.css">
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#presentation">К презентации</a>
+<header class="top">
+  <div class="top-inner">
+    <a class="wordmark" href="#start"><span aria-hidden="true"></span>ЦВЕТОК</a>
+    <nav aria-label="Разделы презентации">
+      <a href="#journey">Путь покупателя</a><a href="#home">Экраны</a><a href="#stock">Логика витрины</a><a href="#platform">Запуск</a>
+    </nav>
+    <a class="download" href="cvetok-site-guide.pdf" download="ЦВЕТОК — структура интернет-магазина.pdf">Скачать PDF <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
+<main id="presentation" class="deck">
+  <section class="slide cover" id="start" aria-labelledby="s01">
+    <div class="cover-copy">
+      <p class="kicker"><span aria-hidden="true"></span> Сеть салонов «ЦВЕТОК»</p>
+      <h1 id="s01">Структура<br>интернет-магазина</h1>
+      <p class="intro">Как покупатель выбирает букет и как сайт связывает заказы с витринами четырёх городов.</p>
+      <ul class="cities" aria-label="Города сети"><li>Орск</li><li>Новотроицк</li><li>Стерлитамак</li><li>Ишимбай</li></ul>
+      <div class="cover-links">
+        <a class="primary" href="#journey">Смотреть презентацию <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="prototype/">Открыть прототип <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <figure class="cover-figure"><img src="assets/cover.webp" alt="Букет из концепции единой фотосъёмки сети «ЦВЕТОК»" fetchpriority="high"></figure>
+  </section>
+
+  <section class="slide" id="journey" aria-labelledby="s02">
+    <header class="slide-head"><p class="kicker">Путь покупателя</p><h2 id="s02">Как покупают букет</h2><p>Город определяет доступные букеты и доставку. Основной бюджет покупки по проекту составляет 2 000–5 000 ₽.</p></header>
+    <div class="paths">
+      <div><span class="tag tint">Срочный заказ</span><h3>«Нужен букет сейчас»</h3><p>Покупатель открывает витрину своего города и выбирает конкретный готовый букет. Этот сценарий особенно важен ночью.</p></div>
+      <div><span class="tag tint">Заказ к дате</span><h3>«Нужен букет в мой бюджет»</h3><p>Покупатель открывает подборку по бюджету, смотрит фото и выбирает нужный размер или количество цветов.</p></div>
+    </div>
+    <ol class="path-strip">
+      <li><strong>Выбирает букет</strong><span>Сверяет цену, размер и доставку</span></li>
+      <li><strong>Оформляет заказ</strong><span>На сайте или в мессенджере</span></li>
+      <li><strong>Получает фото</strong><span>Флорист присылает его до отправки</span></li>
+      <li><strong>Получает статус доставки</strong><span>Следом начисляются бонусы и приходит запрос отзыва</span></li>
+    </ol>
+    <p class="small-note">Оформление в чате доступно из карточки. В сообщение подставляются город, букет, вариант и цена.</p>
+    <div class="folio" aria-hidden="true">02 / 17</div>
+  </section>
+
+  <section class="slide" id="cities" aria-labelledby="s03">
+    <header class="slide-head"><p class="kicker">Структура сайта</p><h2 id="s03">Один домен, четыре города</h2><p>При входе сайт предлагает город по IP. Покупатель подтверждает его одним нажатием или выбирает другой в шапке.</p></header>
+    <div class="city-map" aria-label="Подпапки городов на одном домене">
+      <div><strong>Орск</strong><code>/orsk/</code></div><div><strong>Новотроицк</strong><code>/novotroitsk/</code></div>
+      <div><strong>Стерлитамак</strong><code>/sterlitamak/</code></div><div><strong>Ишимбай</strong><code>/ishimbay/</code></div>
+    </div>
+    <div class="split rules">
+      <div><h3>Общее для сети</h3><p>Единый бренд и админка, базовый каталог под сборку, фотографии и описания, акции сети и бонусная программа.</p></div>
+      <div><h3>Своё для каждого города</h3><p>Витрина готовых букетов, доступность товаров, салоны и самовывоз, тарифы по районам и контакты филиалов.</p></div>
+    </div>
+    <p class="takeaway"><strong>Зачем отдельные адреса страниц</strong> У города будет своя посадочная страница для поиска с местными заголовками, адресами, картой и отзывами.</p>
+    <div class="folio" aria-hidden="true">03 / 17</div>
+  </section>
+
+  <section class="slide screen" id="home" aria-labelledby="s04">
+    <header class="slide-head"><p class="kicker">Экраны сайта</p><h2 id="s04">Главная сразу даёт выбор</h2></header>
+    <div class="screen-grid">
+      <figure class="mockup"><a data-zoom href="assets/original/home.png"><img src="assets/home.webp" alt="Главная страница с городом в шапке, ценой от 1 490 рублей и двумя кнопками выбора" loading="lazy"></a><figcaption>Пример главного экрана</figcaption></figure>
+      <div class="screen-copy">
+        <h3>Первый экран</h3><p>В шапке виден город. На статичном первом экране сразу показаны входная цена, режим 24/7 и кнопки «Выбрать букет» и «В наличии сейчас».</p>
+        <h3>Что видно при прокрутке</h3><p>Бюджетные подборки, местная витрина, хиты и категории. Дальше идут условия доставки, бонусы, отзывы и адреса салонов.</p>
+        <h3>Почему так</h3><p>Посетитель сразу проверяет, работает ли магазин в его городе, и может начать выбор с подходящей цены или срочности.</p>
+      </div>
+    </div>
+    <div class="folio" aria-hidden="true">04 / 17</div>
+  </section>
+
+  <section class="slide screen" id="catalog" aria-labelledby="s05">
+    <header class="slide-head"><p class="kicker">Экраны сайта</p><h2 id="s05">Каталог помогает сравнить букеты</h2></header>
+    <div class="screen-grid">
+      <figure class="mockup"><a data-zoom href="assets/original/catalog.png"><img src="assets/catalog.webp" alt="Каталог с горизонтальными фильтрами, четырьмя карточками в ряд и ценой в кнопке" loading="lazy"></a><figcaption>Пример каталога</figcaption></figure>
+      <div class="screen-copy">
+        <h3>Фильтры наверху</h3><p>Поиск, категории и наличие. В компактной панели помещаются цена, сортировка и повод. Среди быстрых подборок есть «До 2 000 ₽» и «2 000–3 500 ₽».</p>
+        <h3>Вариант прямо в сетке</h3><p>Размер S/M/L или количество стеблей меняют цену прямо на кнопке. Подпись на фото показывает, какой вариант снят.</p>
+        <h3>Ссылка на подборку</h3><p>Фильтры сохраняются в адресе страницы. Из рекламы можно вести сразу на готовую подборку по городу, цене и наличию.</p>
+      </div>
+    </div>
+    <div class="folio" aria-hidden="true">05 / 17</div>
+  </section>
+
+  <section class="slide screen" id="product" aria-labelledby="s06">
+    <header class="slide-head"><p class="kicker">Экраны сайта</p><h2 id="s06">Карточка объясняет, что привезут</h2></header>
+    <div class="screen-grid">
+      <figure class="mockup"><a data-zoom href="assets/original/product.png"><img src="assets/product.webp" alt="Карточка букета с фотографией, вариантом, ценой и лентой подарков" loading="lazy"></a><figcaption>Пример карточки товара</figcaption></figure>
+      <div class="screen-copy">
+        <h3>Размер, состав и цена связаны</h3><p>При смене варианта обновляются цена и состав со штуками. Четыре фото показывают масштаб, детали, вид в вазе и упаковку к доставке.</p>
+        <h3>Два способа купить</h3><p>В корзину или в чат. Наличие, тариф доставки и самовывоз видны рядом с покупкой.</p>
+        <h3>Подарки в один клик</h3><p>Открытку, шоколад, свечу, шары или вазу можно добавить из карточки или корзины.</p>
+      </div>
+    </div>
+    <div class="folio" aria-hidden="true">06 / 17</div>
+  </section>
+
+  <section class="slide screen" id="mobile" aria-labelledby="s07">
+    <header class="slide-head"><p class="kicker">Экраны сайта</p><h2 id="s07">На телефоне удобно сравнивать</h2></header>
+    <div class="phone-grid">
+      <figure class="mockup phone"><a data-zoom href="assets/original/mobile.png"><img src="assets/mobile.webp" alt="Мобильный каталог: две карточки в ряд, фото, выбор размера и кнопки с ценами" loading="lazy"></a><figcaption>Пример мобильного каталога</figcaption></figure>
+      <div class="screen-copy">
+        <h3>Две карточки в ряд</h3><p>В каталоге на компьютере четыре карточки в ряд, на телефоне две. Так одновременно видно несколько букетов и их цены.</p>
+        <h3>Что остаётся на карточке</h3><p>Фото 3:4, короткое название, быстрый выбор варианта и кнопка с ценой. У готового букета есть статус наличия.</p>
+        <h3>Что сообщает фотография</h3><p>Букет в руках показывает масштаб. Короткая подпись указывает, какой размер или сколько цветов в кадре.</p>
+      </div>
+    </div>
+    <div class="folio" aria-hidden="true">07 / 17</div>
+  </section>
+
+  <section class="slide screen" id="checkout" aria-labelledby="s08">
+    <header class="slide-head"><p class="kicker">Экраны сайта</p><h2 id="s08">Оформление заказа на одном экране</h2></header>
+    <div class="screen-grid">
+      <figure class="mockup checkout-figure"><a data-zoom href="assets/original/checkout.png"><img src="assets/checkout.webp" alt="Пример оформления заказа с выбором доставки, итогом к оплате и таймером резерва" loading="lazy"></a><figcaption>Пример оформления заказа</figcaption></figure>
+      <div class="screen-copy">
+        <h3>Без регистрации</h3><p>Доставка или самовывоз. Можно попросить магазин уточнить адрес у получателя, выбрать анонимное вручение, написать открытку и указать чат для фото.</p>
+        <h3>Стоимость видна заранее</h3><p>Сайт считает доставку по району и выбранному времени. Для интервала 22:00–08:00 действует ночной тариф.</p>
+        <h3>Оплата по правилам сети</h3><p>СБП, банковская карта и оплата при получении там, где это предусмотрено. Готовый букет бронируется на 15 минут.</p>
+      </div>
+    </div>
+    <div class="folio" aria-hidden="true">08 / 17</div>
+  </section>
+
+  <section class="slide" id="assortment" aria-labelledby="s09">
+    <header class="slide-head"><p class="kicker">Логика витрины</p><h2 id="s09">Три типа товара в одной корзине</h2><p>Для каждого типа сайт ведёт свои данные о цене, вариантах и наличии.</p></header>
+    <div class="three types">
+      <article><span class="tag tint">Общий каталог сети</span><h3>Букет под сборку</h3><p>Одна карточка на букет. У каждого размера или количества стеблей свои состав и цена. Филиал может отключить позицию, если нужных цветов нет.</p></article>
+      <article><span class="tag tint">Витрина по городу</span><h3>Готовый букет</h3><p>Один конкретный экземпляр с собственным фото и фиксированной ценой. У него есть статус наличия и резерв на время оплаты.</p></article>
+      <article><span class="tag tint">Карточка и корзина</span><h3>Дополнение к букету</h3><p>Открытка, конверт, шоколад, свеча, шары или ваза. Остатки учитываются локально, добавить подарок можно в один клик.</p></article>
+    </div>
+    <p class="takeaway"><strong>Зачем это магазину</strong> Общую базу букетов можно снять и описать один раз. Витрины филиалы обновляют по мере сборки и продаж.</p>
+    <div class="folio" aria-hidden="true">09 / 17</div>
+  </section>
+
+  <section class="slide reserve" id="stock" aria-labelledby="s10">
+    <header class="slide-head"><p class="kicker">Логика витрины</p><h2 id="s10">Резерв защищает от двойной продажи</h2><p>Готовый букет существует в одном экземпляре. Витрина меняется сразу после оплаты или продажи в салоне.</p></header>
+    <div class="reserve-grid">
+      <div class="reserve-time"><strong>15</strong><span>минут на оплату</span><p>Резерв начинается при переходе к оплате. Пока он действует, букет скрыт от других покупателей.</p></div>
+      <div class="reserve-flow">
+        <div><h3>Букет на витрине</h3><p>Покупатель открывает готовую позицию своего города.</p></div>
+        <div><h3>Оплата прошла</h3><p>Букет отмечается как проданный и снимается с витрины.</p></div>
+        <div><h3>Время резерва истекло</h3><p>Если оплата не прошла, букет автоматически возвращается на витрину.</p></div>
+      </div>
+    </div>
+    <div class="folio" aria-hidden="true">10 / 17</div>
+  </section>
+
+  <section class="slide" id="florist" aria-labelledby="s11">
+    <header class="slide-head"><p class="kicker">Логика витрины</p><h2 id="s11">Как флорист обновляет витрину</h2><p>Для работы с телефона подойдёт Telegram-бот или простая мобильная админка.</p></header>
+    <ol class="path-strip staff-strip">
+      <li><strong>Выбрать точку</strong><span>Город и салон</span></li>
+      <li><strong>Добавить фото</strong><span>1–2 кадра на светлом фоне</span></li>
+      <li><strong>Ввести данные</strong><span>Цена и короткий состав</span></li>
+      <li><strong>Опубликовать</strong><span>Букет появится на витрине города</span></li>
+    </ol>
+    <div class="split rules">
+      <div><h3>Если купили в салоне</h3><p>Касса передаёт продажу сайту или флорист нажимает «Продан» вручную. После этого букет исчезает с витрины.</p></div>
+      <div><h3>Когда проверить свежесть</h3><p>Через 24–36 часов бот напоминает проверить букет. Флорист решает, оставить его или снять. Если витрина пуста, блок на главной скрывается.</p></div>
+    </div>
+    <div class="folio" aria-hidden="true">11 / 17</div>
+  </section>
+
+  <section class="slide visual-system" id="visual" aria-labelledby="s12">
+    <header class="slide-head"><p class="kicker">Визуальный стандарт</p><h2 id="s12">Примеры съёмки на букетах «ЦВЕТОК»</h2><p>Так ассортимент сети будет выглядеть при единой съёмке. Светлый фон и ровный свет показывают цветы, а руки в кадре дают понять их размер.</p></header>
+    <div class="studio-strip">
+      <figure><a data-zoom href="assets/original/studio-mix.jpg"><img src="assets/studio-mix.webp" alt="Нежный сборный букет в руках на светло-сером фоне" loading="lazy"></a></figure>
+      <figure><a data-zoom href="assets/original/studio-box.jpg"><img src="assets/studio-box.webp" alt="Композиция в фирменной упаковке «ЦВЕТОК» на светлом фоне" loading="lazy"></a></figure>
+      <figure><a data-zoom href="assets/original/studio-burgundy.jpg"><img src="assets/studio-burgundy.webp" alt="Яркий букет в руках на светлом фоне" loading="lazy"></a></figure>
+      <figure><a data-zoom href="assets/original/cover.jpg"><img src="assets/cover.webp" alt="Букет с гортензией в руках на светлом фоне" loading="lazy"></a></figure>
+    </div>
+    <p class="visual-caption">Студийная обработка фотографий букетов сети. Примеры для съёмки каталога в салонах.</p>
+    <div class="folio" aria-hidden="true">12 / 17</div>
+  </section>
+
+  <section class="slide" id="comparison" aria-labelledby="comparison-title">
+    <header class="slide-head"><p class="kicker">Визуальный стандарт</p><h2 id="comparison-title">Один букет, две подачи</h2><p>Сравнение исходных кадров из соцсетей «ЦВЕТОК» с образцами, по которым можно поставить съёмку для каталога.</p></header>
+    <div class="compare-pairs">
+      <div>
+        <h3>Сборный букет</h3>
+        <div class="compare-images">
+          <figure><a data-zoom href="assets/original/before-mix.jpg"><img src="assets/before-mix.webp" alt="Розовый букет на тёмном фоне. Исходный кадр из соцсетей" loading="lazy"></a><figcaption>Исходный кадр</figcaption></figure>
+          <figure><a data-zoom href="assets/original/studio-mix.jpg"><img src="assets/studio-mix.webp" alt="Тот же букет в руках на светлом нейтральном фоне. Образец для сайта" loading="lazy"></a><figcaption>Образец для сайта</figcaption></figure>
+        </div>
+        <p>В однотонной одежде и при ровном свете хорошо считываются форма букета и его размер.</p>
+      </div>
+      <div>
+        <h3>Композиция в фирменной сумке</h3>
+        <div class="compare-images">
+          <figure><a data-zoom href="assets/original/before-box.jpg"><img src="assets/before-box.webp" alt="Фирменная сумка с цветами на скамейке. Исходный кадр из соцсетей" loading="lazy"></a><figcaption>Исходный кадр</figcaption></figure>
+          <figure><a data-zoom href="assets/original/studio-box.jpg"><img src="assets/studio-box.webp" alt="Та же композиция в фирменной сумке на светлой поверхности. Образец для сайта" loading="lazy"></a><figcaption>Образец для сайта</figcaption></figure>
+        </div>
+        <p>На светлой поверхности видны детали цветов и фирменной упаковки.</p>
+      </div>
+    </div>
+    <div class="folio" aria-hidden="true">13 / 17</div>
+  </section>
+
+  <section class="slide" id="themes" aria-labelledby="theme-title">
+    <header class="slide-head"><p class="kicker">Визуальный стандарт</p><h2 id="theme-title">Два варианта в прототипе</h2><p>В обоих вариантах светлый фон, простые названия и хорошо заметные цены. Меняется цвет кнопок и выбранных вариантов. Темы можно сравнить в шапке прототипа.</p></header>
+    <div class="split theme-grid">
+      <figure class="mockup"><a data-zoom href="assets/original/catalog.png"><img src="assets/theme-1.webp" alt="Каталог с ботаническим зелёным акцентом" loading="lazy"></a><figcaption><strong>Ботанический зелёный</strong><span>Перекликается с фирменной упаковкой сети</span></figcaption></figure>
+      <figure class="mockup"><a data-zoom href="assets/original/theme-2.png"><img src="assets/theme-2.webp" alt="Тот же каталог с графитовым акцентом" loading="lazy"></a><figcaption><strong>Чистый сканди-графит</strong><span>Нейтральный акцент оставляет цветам больше внимания</span></figcaption></figure>
+    </div>
+    <div class="folio" aria-hidden="true">14 / 17</div>
+  </section>
+
+  <section class="slide visual-system" id="photos" aria-labelledby="s14">
+    <header class="slide-head"><p class="kicker">Визуальный стандарт</p><h2 id="s14">Четыре ракурса одного букета</h2><p>Светлый фон, дневной свет и однотонная одежда. Пример на букете «ЦВЕТОК», который показывает весь комплект кадров для карточки.</p></header>
+    <div class="studio-strip shot-guide">
+      <figure><a data-zoom href="assets/original/studio-mix.jpg"><img src="assets/studio-mix.webp" alt="Букет сети в руках на светло-сером фоне" loading="lazy"></a><figcaption><strong>В руках</strong><span>Главный кадр показывает размер.</span></figcaption></figure>
+      <figure><a data-zoom href="assets/original/angle-closeup.jpg"><img src="assets/angle-closeup.webp" alt="Крупный план бутонов в том же букете" loading="lazy"></a><figcaption><strong>Крупный план</strong><span>Видны бутоны и состав.</span></figcaption></figure>
+      <figure><a data-zoom href="assets/original/angle-vase.jpg"><img src="assets/angle-vase.webp" alt="Тот же букет в вазе" loading="lazy"></a><figcaption><strong>В вазе</strong><span>Понятно, как букет выглядит дома.</span></figcaption></figure>
+      <figure><a data-zoom href="assets/original/angle-delivery.jpg"><img src="assets/angle-delivery.webp" alt="Тот же букет в упаковке для доставки" loading="lazy"></a><figcaption><strong>К доставке</strong><span>Видна транспортировочная упаковка.</span></figcaption></figure>
+    </div>
+    <p class="visual-caption">Для витрины «В наличии сейчас» достаточно 1–2 кадров на том же фоне.</p>
+    <div class="folio" aria-hidden="true">15 / 17</div>
+  </section>
+
+  <section class="slide" id="platform" aria-labelledby="s14">
+    <header class="slide-head"><p class="kicker">Реализация</p><h2 id="s14">На чём строить сайт</h2><p>Платформа должна поддерживать четыре города, актуальную витрину с резервом и быстрое оформление с телефона.</p></header>
+    <div class="platform-list">
+      <article class="featured"><h3>Своя витрина и серверная часть <span class="tag tint">Рекомендация проекта</span></h3><p>Next.js или Nuxt для сайта. Directus, Strapi или Laravel для управления данными. Этот вариант позволяет настроить резерв, оплату и связь с системой учёта под процессы сети. Потребуется разработчик для поддержки.</p></article>
+      <article><h3>Цветочная учётная система</h3><p>PosiFlora или Florapoint могут стать источником остатков для сайта. Готовая витрина такой системы ограничивает возможности дизайна и оформления заказа.</p></article>
+      <article><h3>Конструктор для пилота</h3><p>Tilda или InSales подходят для временного запуска в одном городе. Витрина с резервом и работой в четырёх городах потребует дополнительных решений.</p></article>
+    </div>
+    <div class="folio" aria-hidden="true">16 / 17</div>
+  </section>
+
+  <section class="slide" id="launch" aria-labelledby="s15">
+    <header class="slide-head"><p class="kicker">Реализация</p><h2 id="s15">План запуска</h2><p>Сначала подготовить общий каталог и проверить весь процесс в Орске. После пилота подключить остальные города.</p></header>
+    <div class="road">
+      <article><span class="stage">01</span><div><h3>Бренд и контент</h3><p>Утвердить логотип и акцент. Подготовить около 30 букетов и 10–12 дополнений. Организовать одинаковый свет и фон в салонах.</p></div><span class="timing">1–2 недели</span></article>
+      <article><span class="stage">02</span><div><h3>Проектирование и дизайн</h3><p>Отрисовать ключевые страницы для компьютера и телефона, включая выбор города, доставку и оформление заказа.</p></div><span class="timing">2–3 недели</span></article>
+      <article><span class="stage">03</span><div><h3>Разработка и интеграции</h3><p>Подключить города, витрину с резервом, оплату, тарифы, бонусы и уведомления филиалов.</p></div><span class="timing">4–6 недель</span></article>
+      <article><span class="stage">04</span><div><h3>Пилот и подключение городов</h3><p>Проверить в Орске съёмку, обновление витрины и заказ. Затем подключить Новотроицк, Стерлитамак и Ишимбай.</p></div><span class="timing">1–2 недели</span></article>
+    </div>
+    <p class="small-note">Сроки ориентировочные. Цены и тарифы на демонстрационных экранах приведены как примеры.</p>
+    <div class="folio" aria-hidden="true">17 / 17</div>
+  </section>
+</main>
+<footer class="bottom">
+  <span>ЦВЕТОК / Структура интернет-магазина</span>
+  <a class="text-link" href="prototype/">Открыть прототип <span aria-hidden="true">↗</span></a>
+  <a class="download" href="cvetok-site-guide.pdf" download="ЦВЕТОК — структура интернет-магазина.pdf">Скачать PDF <span aria-hidden="true">↓</span></a>
+  <a href="#start">К началу ↑</a>
+</footer>
+<dialog id="image-dialog" aria-labelledby="zoom-caption">
+  <div class="zoom-top"><p id="zoom-caption"></p><a id="open-original" target="_blank" rel="noopener">Открыть в полном размере ↗</a><button type="button" id="close-image" aria-label="Закрыть изображение">×</button></div>
+  <img id="zoom-image" alt="">
+</dialog>
+</body>
+</html>
