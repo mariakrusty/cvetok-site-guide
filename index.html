@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#fffdfa">
 <title>ЦВЕТОК — структура интернет-магазина</title>
 <link rel="icon" href="assets/cover.webp">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="guide.js" defer></script>
 </head>
 <body>
@@ -19,7 +19,7 @@
     <nav aria-label="Разделы презентации">
       <a href="#journey">Путь покупателя</a><a href="#home">Экраны</a><a href="#stock">Логика витрины</a><a href="#platform">Запуск</a>
     </nav>
-    <a class="download" href="cvetok-site-guide.pdf" download="ЦВЕТОК — структура интернет-магазина.pdf">Скачать PDF <span aria-hidden="true">↓</span></a>
+    <a class="download" href="cvetok-site-guide.pdf?v=2" download="ЦВЕТОК — структура интернет-магазина.pdf">Скачать PDF <span aria-hidden="true">↓</span></a>
   </div>
 </header>
 <main id="presentation" class="deck">
@@ -33,6 +33,7 @@
         <a class="primary" href="#journey">Смотреть презентацию <span aria-hidden="true">↓</span></a>
         <a class="text-link" href="prototype/">Открыть прототип <span aria-hidden="true">↗</span></a>
       </div>
+      <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     </div>
     <figure class="cover-figure"><img src="assets/cover.webp" alt="Букет из концепции единой фотосъёмки сети «ЦВЕТОК»" fetchpriority="high"></figure>
   </section>
@@ -50,6 +51,7 @@
       <li><strong>Получает статус доставки</strong><span>Следом начисляются бонусы и приходит запрос отзыва</span></li>
     </ol>
     <p class="small-note">Оформление в чате доступно из карточки. В сообщение подставляются город, букет, вариант и цена.</p>
+    <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     <div class="folio" aria-hidden="true">02 / 17</div>
   </section>
 
@@ -64,19 +66,21 @@
       <div><h3>Своё для каждого города</h3><p>Витрина готовых букетов, доступность товаров, салоны и самовывоз, тарифы по районам и контакты филиалов.</p></div>
     </div>
     <p class="takeaway"><strong>Зачем отдельные адреса страниц</strong> У города будет своя посадочная страница для поиска с местными заголовками, адресами, картой и отзывами.</p>
+    <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     <div class="folio" aria-hidden="true">03 / 17</div>
   </section>
 
   <section class="slide screen" id="home" aria-labelledby="s04">
     <header class="slide-head"><p class="kicker">Экраны сайта</p><h2 id="s04">Главная сразу даёт выбор</h2></header>
     <div class="screen-grid">
-      <figure class="mockup"><a data-zoom href="assets/original/home.png"><img src="assets/home.webp" alt="Главная страница с городом в шапке, ценой от 1 490 рублей и двумя кнопками выбора" loading="lazy"></a><figcaption>Пример главного экрана</figcaption></figure>
+      <figure class="mockup"><a data-zoom href="assets/original/home.png?v=2"><img src="assets/home.webp?v=2" alt="Главная страница с фирменным логотипом «ЦВЕТОК», городом в шапке, ценой от 1 490 рублей и двумя кнопками выбора" loading="lazy"></a><figcaption>Пример главного экрана</figcaption></figure>
       <div class="screen-copy">
-        <h3>Первый экран</h3><p>В шапке виден город. На статичном первом экране сразу показаны входная цена, режим 24/7 и кнопки «Выбрать букет» и «В наличии сейчас».</p>
+        <h3>Первый экран</h3><p>В шапке видны город и фирменный знак «ЦВЕТОК». На первом экране сразу показаны входная цена, режим 24/7 и кнопки «Выбрать букет» и «В наличии сейчас».</p>
         <h3>Что видно при прокрутке</h3><p>Бюджетные подборки, местная витрина, хиты и категории. Дальше идут условия доставки, бонусы, отзывы и адреса салонов.</p>
         <h3>Почему так</h3><p>Посетитель сразу проверяет, работает ли магазин в его городе, и может начать выбор с подходящей цены или срочности.</p>
       </div>
     </div>
+    <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     <div class="folio" aria-hidden="true">04 / 17</div>
   </section>
 
@@ -90,32 +94,35 @@
         <h3>Ссылка на подборку</h3><p>Фильтры сохраняются в адресе страницы. Из рекламы можно вести сразу на готовую подборку по городу, цене и наличию.</p>
       </div>
     </div>
+    <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     <div class="folio" aria-hidden="true">05 / 17</div>
   </section>
 
   <section class="slide screen" id="product" aria-labelledby="s06">
     <header class="slide-head"><p class="kicker">Экраны сайта</p><h2 id="s06">Карточка объясняет, что привезут</h2></header>
     <div class="screen-grid">
-      <figure class="mockup"><a data-zoom href="assets/original/product.png"><img src="assets/product.webp" alt="Карточка букета с фотографией, вариантом, ценой и лентой подарков" loading="lazy"></a><figcaption>Пример карточки товара</figcaption></figure>
+      <figure class="mockup"><a data-zoom href="assets/original/product.png?v=2"><img src="assets/product.webp?v=2" alt="Карточка букета с фотографией, вариантом, ценой и лентой подарков" loading="lazy"></a><figcaption>Пример карточки товара</figcaption></figure>
       <div class="screen-copy">
         <h3>Размер, состав и цена связаны</h3><p>При смене варианта обновляются цена и состав со штуками. Четыре фото показывают масштаб, детали, вид в вазе и упаковку к доставке.</p>
         <h3>Два способа купить</h3><p>В корзину или в чат. Наличие, тариф доставки и самовывоз видны рядом с покупкой.</p>
         <h3>Подарки в один клик</h3><p>Открытку, шоколад, свечу, шары или вазу можно добавить из карточки или корзины.</p>
       </div>
     </div>
+    <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     <div class="folio" aria-hidden="true">06 / 17</div>
   </section>
 
   <section class="slide screen" id="mobile" aria-labelledby="s07">
     <header class="slide-head"><p class="kicker">Экраны сайта</p><h2 id="s07">На телефоне удобно сравнивать</h2></header>
     <div class="phone-grid">
-      <figure class="mockup phone"><a data-zoom href="assets/original/mobile.png"><img src="assets/mobile.webp" alt="Мобильный каталог: две карточки в ряд, фото, выбор размера и кнопки с ценами" loading="lazy"></a><figcaption>Пример мобильного каталога</figcaption></figure>
+      <figure class="mockup phone"><a data-zoom href="assets/original/mobile.png?v=2"><img src="assets/mobile.webp?v=2" alt="Мобильный каталог: две карточки в ряд, фото, выбор размера и кнопки с ценами" loading="lazy"></a><figcaption>Пример мобильного каталога</figcaption></figure>
       <div class="screen-copy">
         <h3>Две карточки в ряд</h3><p>В каталоге на компьютере четыре карточки в ряд, на телефоне две. Так одновременно видно несколько букетов и их цены.</p>
         <h3>Что остаётся на карточке</h3><p>Фото 3:4, короткое название, быстрый выбор варианта и кнопка с ценой. У готового букета есть статус наличия.</p>
         <h3>Что сообщает фотография</h3><p>Букет в руках показывает масштаб. Короткая подпись указывает, какой размер или сколько цветов в кадре.</p>
       </div>
     </div>
+    <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     <div class="folio" aria-hidden="true">07 / 17</div>
   </section>
 
@@ -129,6 +136,7 @@
         <h3>Оплата по правилам сети</h3><p>СБП, банковская карта и оплата при получении там, где это предусмотрено. Готовый букет бронируется на 15 минут.</p>
       </div>
     </div>
+    <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     <div class="folio" aria-hidden="true">08 / 17</div>
   </section>
 
@@ -140,6 +148,7 @@
       <article><span class="tag tint">Карточка и корзина</span><h3>Дополнение к букету</h3><p>Открытка, конверт, шоколад, свеча, шары или ваза. Остатки учитываются локально, добавить подарок можно в один клик.</p></article>
     </div>
     <p class="takeaway"><strong>Зачем это магазину</strong> Общую базу букетов можно снять и описать один раз. Витрины филиалы обновляют по мере сборки и продаж.</p>
+    <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     <div class="folio" aria-hidden="true">09 / 17</div>
   </section>
 
@@ -153,6 +162,7 @@
         <div><h3>Время резерва истекло</h3><p>Если оплата не прошла, букет автоматически возвращается на витрину.</p></div>
       </div>
     </div>
+    <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     <div class="folio" aria-hidden="true">10 / 17</div>
   </section>
 
@@ -168,6 +178,7 @@
       <div><h3>Если купили в салоне</h3><p>Касса передаёт продажу сайту или флорист нажимает «Продан» вручную. После этого букет исчезает с витрины.</p></div>
       <div><h3>Когда проверить свежесть</h3><p>Через 24–36 часов бот напоминает проверить букет. Флорист решает, оставить его или снять. Если витрина пуста, блок на главной скрывается.</p></div>
     </div>
+    <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     <div class="folio" aria-hidden="true">11 / 17</div>
   </section>
 
@@ -179,7 +190,8 @@
       <figure><a data-zoom href="assets/original/studio-burgundy.jpg"><img src="assets/studio-burgundy.webp" alt="Яркий букет в руках на светлом фоне" loading="lazy"></a></figure>
       <figure><a data-zoom href="assets/original/cover.jpg"><img src="assets/cover.webp" alt="Букет с гортензией в руках на светлом фоне" loading="lazy"></a></figure>
     </div>
-    <p class="visual-caption">Студийная обработка фотографий букетов сети. Примеры для съёмки каталога в салонах.</p>
+    <p class="visual-caption">Примеры студийной обработки фотографий букетов сети. Фирменный знак размещают в шапке, подвале, на пакетах и открытках. В каталог идут чистые кадры без водяных знаков.</p>
+    <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     <div class="folio" aria-hidden="true">12 / 17</div>
   </section>
 
@@ -203,6 +215,7 @@
         <p>На светлой поверхности видны детали цветов и фирменной упаковки.</p>
       </div>
     </div>
+    <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     <div class="folio" aria-hidden="true">13 / 17</div>
   </section>
 
@@ -212,6 +225,7 @@
       <figure class="mockup"><a data-zoom href="assets/original/catalog.png"><img src="assets/theme-1.webp" alt="Каталог с ботаническим зелёным акцентом" loading="lazy"></a><figcaption><strong>Ботанический зелёный</strong><span>Перекликается с фирменной упаковкой сети</span></figcaption></figure>
       <figure class="mockup"><a data-zoom href="assets/original/theme-2.png"><img src="assets/theme-2.webp" alt="Тот же каталог с графитовым акцентом" loading="lazy"></a><figcaption><strong>Чистый сканди-графит</strong><span>Нейтральный акцент оставляет цветам больше внимания</span></figcaption></figure>
     </div>
+    <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     <div class="folio" aria-hidden="true">14 / 17</div>
   </section>
 
@@ -224,6 +238,7 @@
       <figure><a data-zoom href="assets/original/angle-delivery.jpg"><img src="assets/angle-delivery.webp" alt="Тот же букет в упаковке для доставки" loading="lazy"></a><figcaption><strong>К доставке</strong><span>Видна транспортировочная упаковка.</span></figcaption></figure>
     </div>
     <p class="visual-caption">Для витрины «В наличии сейчас» достаточно 1–2 кадров на том же фоне.</p>
+    <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     <div class="folio" aria-hidden="true">15 / 17</div>
   </section>
 
@@ -234,6 +249,7 @@
       <article><h3>Цветочная учётная система</h3><p>PosiFlora или Florapoint могут стать источником остатков для сайта. Готовая витрина такой системы ограничивает возможности дизайна и оформления заказа.</p></article>
       <article><h3>Конструктор для пилота</h3><p>Tilda или InSales подходят для временного запуска в одном городе. Витрина с резервом и работой в четырёх городах потребует дополнительных решений.</p></article>
     </div>
+    <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     <div class="folio" aria-hidden="true">16 / 17</div>
   </section>
 
@@ -246,13 +262,14 @@
       <article><span class="stage">04</span><div><h3>Пилот и подключение городов</h3><p>Проверить в Орске съёмку, обновление витрины и заказ. Затем подключить Новотроицк, Стерлитамак и Ишимбай.</p></div><span class="timing">1–2 недели</span></article>
     </div>
     <p class="small-note">Сроки ориентировочные. Цены и тарифы на демонстрационных экранах приведены как примеры.</p>
+    <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     <div class="folio" aria-hidden="true">17 / 17</div>
   </section>
 </main>
 <footer class="bottom">
   <span>ЦВЕТОК / Структура интернет-магазина</span>
   <a class="text-link" href="prototype/">Открыть прототип <span aria-hidden="true">↗</span></a>
-  <a class="download" href="cvetok-site-guide.pdf" download="ЦВЕТОК — структура интернет-магазина.pdf">Скачать PDF <span aria-hidden="true">↓</span></a>
+  <a class="download" href="cvetok-site-guide.pdf?v=2" download="ЦВЕТОК — структура интернет-магазина.pdf">Скачать PDF <span aria-hidden="true">↓</span></a>
   <a href="#start">К началу ↑</a>
 </footer>
 <dialog id="image-dialog" aria-labelledby="zoom-caption">
