@@ -123,11 +123,10 @@ h3 + p { margin-top: 7px; color: var(--muted); }
 .studio-strip a { cursor: zoom-in; display: block; }
 .studio-strip img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; }
 .visual-caption { margin-top: 11px; }
-.platform-list { display: grid; gap: 0; }
-.platform-list article { border-top: 1px solid var(--line); padding: 15px 16px; }
-.platform-list .featured { background: #e9f4ed; border-color: #d5e6da; border-radius: 8px 8px 0 0; }
-.platform-list h3 { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.platform-list .tag { letter-spacing: 0; }
+.platform-options h4 { margin: 15px 0 5px; font-size: clamp(15px,1.35vw,18px); line-height: 1.35; }
+.platform-options h4 + p { color: var(--muted); }
+.platform-exchange { margin-top: 22px; }
+.platform-exchange .platform-source { margin-top: 7px; font-size: 13px; }
 .road { list-style: none; margin: 0; padding: 0; }
 .road li { display: grid; grid-template-columns: 36px minmax(0,1fr); align-items: start; column-gap: 15px; padding: 17px 0; border-top: 1px solid var(--line); }
 .stage { font-size: 13px; color: var(--accent); font-weight: 700; padding-top: 3px; }

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#fffdfa">
 <title>ЦВЕТОК — структура интернет-магазина</title>
 <link rel="icon" href="assets/cover.webp">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script src="guide.js" defer></script>
 </head>
 <body>
@@ -19,7 +19,7 @@
     <nav aria-label="Разделы презентации">
       <a href="#journey">Путь покупателя</a><a href="#home">Экраны</a><a href="#stock">Логика витрины</a><a href="#platform">Запуск</a>
     </nav>
-    <a class="download" href="cvetok-site-guide.pdf?v=3" download="ЦВЕТОК — структура интернет-магазина.pdf">Скачать PDF <span aria-hidden="true">↓</span></a>
+    <a class="download" href="cvetok-site-guide.pdf?v=4" download="ЦВЕТОК — структура интернет-магазина.pdf">Скачать PDF <span aria-hidden="true">↓</span></a>
   </div>
 </header>
 <main id="presentation" class="deck">
@@ -242,12 +242,26 @@
     <div class="folio" aria-hidden="true">15 / 17</div>
   </section>
 
-  <section class="slide" id="platform" aria-labelledby="s14">
-    <header class="slide-head"><p class="kicker">Реализация</p><h2 id="s14">На чём строить сайт</h2><p>Платформа должна поддерживать четыре города, актуальную витрину с резервом и быстрое оформление с телефона.</p></header>
-    <div class="platform-list">
-      <article class="featured"><h3>Своя витрина и серверная часть <span class="tag tint">Рекомендация проекта</span></h3><p>Next.js или Nuxt для сайта. Directus, Strapi или Laravel для управления данными. Этот вариант позволяет настроить резерв, оплату и связь с системой учёта под процессы сети. Потребуется разработчик для поддержки.</p></article>
-      <article><h3>Цветочная учётная система</h3><p>PosiFlora или Florapoint могут стать источником остатков для сайта. Готовая витрина такой системы ограничивает возможности дизайна и оформления заказа.</p></article>
-      <article><h3>Конструктор для пилота</h3><p>Tilda или InSales подходят для временного запуска в одном городе. Витрина с резервом и работой в четырёх городах потребует дополнительных решений.</p></article>
+  <section class="slide" id="platform" aria-labelledby="platform-title">
+    <header class="slide-head"><p class="kicker">Реализация</p><h2 id="platform-title">Движок сайта и система учёта</h2><p>Для «ЦВЕТОК» рекомендую сайт на OpenCart и учёт в МоемСкладе.</p></header>
+    <div class="split rules platform-options">
+      <div>
+        <h3>Сайт на OpenCart</h3>
+        <p>Движок с открытым кодом даёт каталог, корзину и оформление заказа. Интерфейс можно сверстать по макетам «ЦВЕТОК».</p>
+        <h4>Другие варианты для сайта</h4>
+        <p>WordPress с WooCommerce или разработка на собственном коде. При разработке с нуля HTML задаёт страницы, а заказы, оплату и резерв программируют отдельно.</p>
+      </div>
+      <div>
+        <h3>Учёт в МоемСкладе</h3>
+        <p>В МоемСкладе ведут товары, заказы и остатки по салонам. Для этой сети такой учёт проще и дешевле внедрить.</p>
+        <h4>Альтернатива для учёта</h4>
+        <p>1С имеет смысл, если сеть уже ведёт в ней учёт или она обязательна для магазина. Внедрение и настройка обмена сложнее и дороже.</p>
+      </div>
+    </div>
+    <div class="takeaway platform-exchange">
+      <strong>Как связать сайт и учёт</strong>
+      <p>Сайт получает остатки по каждому салону и отправляет заказы в систему учёта. При подключении проверяют обмен по четырём городам, резерв на 15 минут и снятие последнего букета с витрины после продажи на кассе.</p>
+      <p class="platform-source"><a href="https://www.moysklad.ru/integratsii/apps/opencart-integration-amgroup/">Модуль обмена OpenCart с МойСкладом</a></p>
     </div>
     <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
     <div class="folio" aria-hidden="true">16 / 17</div>
@@ -258,7 +272,7 @@
     <ol class="road">
       <li><span class="stage" aria-hidden="true">01</span><div><h3>Подготовить каталог и данные по городам</h3><p>Собрать карточки букетов, составы, фотографии и цены. Для каждого города указать точки самовывоза и тарифы доставки.</p></div></li>
       <li><span class="stage" aria-hidden="true">02</span><div><h3>Собрать путь покупателя</h3><p>Выстроить главную, каталог, карточку букета, корзину и оформление заказа. Проверить этот путь с телефона.</p></div></li>
-      <li><span class="stage" aria-hidden="true">03</span><div><h3>Связать сайт с работой салонов</h3><p>Настроить обновление витрины по городам, резерв букетов, оплату и уведомления по заказам.</p></div></li>
+      <li><span class="stage" aria-hidden="true">03</span><div><h3>Связать сайт с работой салонов</h3><p>Подключить систему учёта к сайту. Проверить обновление витрин по городам, резерв букетов, оплату и уведомления по заказам.</p></div></li>
       <li><span class="stage" aria-hidden="true">04</span><div><h3>Проверить на одном городе</h3><p>Пройти весь путь заказа в Орске, от публикации букета до вручения. Затем подключить остальные города.</p></div></li>
     </ol>
     <p class="credit">Структура разработана <a href="https://mfandreeva.ru/">М. Ф. Андреевой</a></p>
@@ -268,7 +282,7 @@
 <footer class="bottom">
   <span>ЦВЕТОК / Структура интернет-магазина</span>
   <a class="text-link" href="prototype/">Открыть прототип <span aria-hidden="true">↗</span></a>
-  <a class="download" href="cvetok-site-guide.pdf?v=3" download="ЦВЕТОК — структура интернет-магазина.pdf">Скачать PDF <span aria-hidden="true">↓</span></a>
+  <a class="download" href="cvetok-site-guide.pdf?v=4" download="ЦВЕТОК — структура интернет-магазина.pdf">Скачать PDF <span aria-hidden="true">↓</span></a>
   <a href="#start">К началу ↑</a>
 </footer>
 <dialog id="image-dialog" aria-labelledby="zoom-caption">
